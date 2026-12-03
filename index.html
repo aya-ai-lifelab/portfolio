@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="業務の整理・AIでの自動化・データとGISの分析をまとめた作品集">
+<title>業務とデータのポートフォリオ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: shown to people who might hire
+   IDEA a planning office's project binder: a ruled index, then one ruled case sheet per project
+   PICTURE the ruled index of works up top; inside cases, the real outputs (maps, sheets, the AI system route)
+   COLOUR stone ground, black ink, brick accent, white panels; night warm black
+   TYPE Schibsted Grotesk 800 + Noto Sans JP
+   LAYOUT title and stance across the top, the index table full width under it; cases as text beside their figure; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#141210,#efebe6);--muted:light-dark(#57514b,#b2aaa1);--rule:light-dark(#c9c3bb,#3a3530);--brick:light-dark(#c8371e,#f0674c);--tint:light-dark(#f4f1ec,#2a2622)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Schibsted Grotesk","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:0 0 14px}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.25;letter-spacing:-.01em;font-weight:800;margin:0 0 10px}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:18px;max-width:46em;color:var(--ink)}
+.note{color:var(--muted);font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px;align-items:end;border-bottom:3px solid var(--ink);padding-bottom:22px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-left:1px solid var(--rule)}
+.facts div{padding:6px 14px;border-right:1px solid var(--rule)}
+.facts b{display:block;font-size:30px;line-height:1.1;font-weight:800;white-space:nowrap}
+.facts span{font-size:13px;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+.index{margin-top:8px;font-size:15px}
+.index th{font-size:13px;color:var(--muted);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--ink)}
+.index td{padding:14px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.index td:first-child{font-weight:800;color:var(--brick);white-space:nowrap}
+.index a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--brick)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid var(--rule);border-radius:2px;white-space:nowrap;margin:0 4px 4px 0;background:var(--panel)}
+.tag.live{border-color:var(--brick);color:var(--brick)}
+.case{border-top:1px solid var(--ink)}
+.case .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 48px}
+.case .no{font-weight:800;color:var(--brick);font-size:15px;margin-bottom:6px}
+dl{margin:14px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);border-top:1px solid var(--rule)}
+dt,dd{padding:9px 0;border-bottom:1px solid var(--rule);margin:0}
+dt{font-weight:700;padding-right:18px;font-size:14px;white-space:nowrap}
+dd{font-size:15px}
+figure{margin:0 0 18px;background:var(--panel);border:1px solid var(--rule);padding:10px}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.mini{font-size:14px;background:var(--panel);border:1px solid var(--rule)}
+.mini th,.mini td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.mini th{background:var(--tint);font-weight:700}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right!important}
+.big{font-size:clamp(40px,5vw,56px);font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--brick)}
+.route{display:grid;gap:10px;background:var(--panel);border:1px solid var(--rule);padding:16px}
+.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--rule)}
+.step:last-child{border-bottom:0}
+.step b{font-size:13px;color:#fff;background:var(--ink);padding:4px 8px;text-align:center;border-radius:2px}
+.step.me b{background:var(--brick)}
+:root[data-theme=dark] .step b{color:#171513}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .step b{color:#171513}}
+.staff{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.staff span{font-size:13px;border:1px solid var(--rule);padding:2px 8px;background:var(--tint);white-space:nowrap}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0;border-top:1px solid var(--ink)}
+.next div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.next b{display:block}
+footer{border-top:3px solid var(--ink)}
+@media(max-width:860px){.top,.case .wrap{grid-template-columns:minmax(0,1fr)}.facts b{font-size:24px}}
+@media(max-width:600px){.index thead{display:none}.index tr{display:grid;grid-template-columns:3em minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--rule)}.index td{border:0;padding:2px 4px}.index td:nth-child(n+3){grid-column:2}.step{grid-template-columns:minmax(0,1fr);gap:6px}.step b{justify-self:start}dl{grid-template-columns:minmax(0,1fr)}dt{border-bottom:0;padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>業務の流れを整えて、<br>AIとデータで動く形にする。</h1>
+      <p class="lead">散らばった情報や手作業を整理し、生成AI・スプレッドシート・地図データで「動く仕組み」にして、結果が正しいかを確かめるところまでを担当します。下の作品はすべて、課題から確かめ方・限界まで同じ形で書いています。</p>
+    </div>
+    <div class="facts">
+      <div><b>5</b><span>掲載中の作品</span></div>
+      <div><b>9本</b><span>毎日・毎週動くAIの定時実行</span></div>
+      <div><b>8,203人</b><span>GIS分析で数えた推定人口</span></div>
+    </div>
+  </div>
+  <div class="scroll"><table class="index">
+    <thead><tr><th>No.</th><th>作品</th><th>示せること</th><th>道具・種類</th></tr></thead>
+    <tbody>
+      <tr><td>01</td><td><a href="#ai-os">複数のAIで日々の仕事を回す仕組み</a></td><td>生成AIを業務に組み込み、役割分担・記録・承認のルールまで設計して運用する力</td><td><span class="tag">Claude Code</span><span class="tag">Codex</span><span class="tag">Notion</span><span class="tag live">自分の事業で運用中</span></td></tr>
+      <tr><td>02</td><td><a href="#gis">名古屋市港区の高潮と避難環境</a></td><td>公開データを組み合わせ、問いを立てて分析し、推定の限界まで説明する力</td><td><span class="tag">QGIS</span><span class="tag">e-Stat</span><span class="tag">国土数値情報</span><span class="tag">自主制作</span></td></tr>
+      <tr><td>03</td><td><a href="#inquiry">問い合わせ整理の自動化</a></td><td>フォーム→記録→分類→通知を作り、テストで問題を見つけて直す力</td><td><span class="tag">Googleフォーム</span><span class="tag">スプレッドシート</span><span class="tag">GAS</span><span class="tag">自主制作</span></td></tr>
+      <tr><td>04</td><td><a href="#consult">業務改善の相談整理</a></td><td>曖昧な相談を課題に分け、方法を比べて、段階的な進め方に落とす力</td><td><span class="tag">要件整理</span><span class="tag">比較表</span><span class="tag">自主制作</span></td></tr>
+      <tr><td>05</td><td><a href="#aitest">手順書の整理とAIの回答テスト</a></td><td>AIの答えを、決めた基準で検証し、言えることと言えないことを分ける力</td><td><span class="tag">ChatGPT</span><span class="tag">評価設計</span><span class="tag">自主制作</span></td></tr>
+    </tbody>
+  </table></div>
+</div></header>
+
+<section class="band case" id="ai-os"><div class="wrap">
+  <div>
+    <div class="no">01</div>
+    <h2>複数のAIで、日々の仕事を回す仕組み</h2>
+    <p>発信・物販・受託など複数の小さな事業を、人は「判断だけ」をして回せるように、AIに役割を分けて毎日動かしています。2026年9月から自分で設計し、運用しながら直しています。</p>
+    <dl>
+      <dt>課題</dt><dd>事業ごとに情報と作業が散らばり、進み具合はチャットを開いて聞かないと分からない。同じことを何度も説明する。</dd>
+      <dt>やったこと</dt><dd>AIごとに担当（調査・案件探し・下書き・週次の見直し）を決め、定時実行にした。記録の置き場所を1つにし、人の判断が必要なものだけを「判断カード」で届く形にした。</dd>
+      <dt>決まり</dt><dd>公開・送信・応募・支払いは、人の承認がない限りAIは行わない。秘密情報はどこにも保存しない。不明なことは「未確認」と書く。</dd>
+      <dt>道具</dt><dd>Claude（Claude Code）、Codex、ChatGPT、Obsidian（記録）、Notion（一覧と判断カード）</dd>
+      <dt>結果</dt><dd>定時実行9本が毎日・毎週動き、決定の記録は130件を超えた。進み具合はNotionの1ページで見られる。</dd>
+      <dt>限界</dt><dd>自分の事業での運用で、他社への導入実績ではない。作業時間がどれだけ減ったかは、まだ測っていない。</dd>
+    </dl>
+  </div>
+  <div class="route" aria-label="仕組みの流れ">
+    <div class="step me"><b>人</b><div>思いついたこと・依頼・情報を、司令塔の会話に話すだけ。</div></div>
+    <div class="step"><b>統括AI</b><div>判断・依頼・情報・質問に振り分け、担当を決めて記録する。重い作業は別の作業場所を立てて任せる。</div></div>
+    <div class="step"><b>AIの担当</b><div>定時に動き、調べ・探し・下書きを作る。<div class="staff"><span>調査</span><span>案件探し</span><span>編集</span><span>物販</span><span>週次の見直し</span></div></div></div>
+    <div class="step"><b>記録</b><div>決定・状態・作業ログを1か所に残す。別のAIに引き継ぐときも同じ記録を読む。</div></div>
+    <div class="step"><b>判断カード</b><div>人が決めることだけが、推奨と理由つきで届く。</div></div>
+    <div class="step me"><b>人</b><div>スマホで承認する。送信・公開は承認されたものだけ。</div></div>
+  </div>
+</div></section>
+
+<section class="band case" id="gis"><div class="wrap">
+  <div>
+    <div class="no">02</div>
+    <h2>名古屋市港区の高潮と避難環境</h2>
+    <p>1959年の伊勢湾台風で広く水没した海抜ゼロメートル地帯を題材に、「高潮のとき、使える避難場所まで遠い高齢者はどこに何人いるか」を公開データで調べました。</p>
+    <dl>
+      <dt>やったこと</dt><dd>高潮浸水想定区域を取り込み、無効な図形を直して区で切り抜き。高潮に使える指定緊急避難場所47か所から直線500mの範囲を作り、陸地だけの外側を求めた。500mメッシュの人口と65歳以上を結合し、秘匿・合算された値を配り直した。</dd>
+      <dt>確かめ方</dt><dd>抽出した47か所を元のCSVで数え直して一致を確認。人口の数え方を3通り試し、公表人口と比べて面積按分を選んだ。</dd>
+      <dt>結果</dt><dd><span class="big">8,203人</span><br>500m圏外に住む推定65歳以上人口。港区の推定高齢者人口の21.8%。</dd>
+      <dt>限界</dt><dd>直線距離で、道のりではない。人口は面積按分による推定。練習の作品で、公式の防災情報ではない。</dd>
+      <dt>担当</dt><dd>問いの設定・操作・検証は本人。文字コードなどの前処理の一部と学習の相談にAIを使った。</dd>
+    </dl>
+  </div>
+  <div>
+    <figure><img src="img/map02_elderly.jpg" alt="港区の500m圏外の推定65歳以上人口を色分けした地図" loading="lazy"><figcaption>500m圏外の推定65歳以上人口（500mメッシュ）。出典：e-Stat、国土地理院。背景地図 © OpenStreetMap contributors</figcaption></figure>
+    <figure><img src="img/map01_stormsurge.jpg" alt="港区の想定浸水深と避難場所500m圏の地図" loading="lazy"><figcaption>想定浸水深と、高潮に使える避難場所の500m圏。出典：国土交通省、国土地理院</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band case" id="inquiry"><div class="wrap">
+  <div>
+    <div class="no">03</div>
+    <h2>問い合わせ整理の自動化</h2>
+    <p>架空の小さなスクールを題材に、フォームの問い合わせを自動で記録・分類し、担当者へメールで知らせる仕組みを作りました。</p>
+    <dl>
+      <dt>課題</dt><dd>新しい問い合わせに気づくのが遅れ、急ぐものとそうでないものが混ざる。</dd>
+      <dt>自動で行うこと</dt><dd>記録、キーワードによる分類、対応状況の初期設定、メール通知。通知に失敗しても分類は残し、「未対応（通知失敗）」にする。</dd>
+      <dt>人が行うこと</dt><dd>内容の確認、返信、対応状況の更新。</dd>
+      <dt>結果</dt><dd>分類のテスト9件中8件が合格。テストで見つけた「複数の内容が混ざった問い合わせ」「休会の相談」を、分類のルールを足して直した。</dd>
+      <dt>限界</dt><dd>意味ではなくキーワードで判定するため、間違うことがある（例：「お休みの日は何曜日ですか」が欠席連絡になる）。</dd>
+    </dl>
+    <h3>同じ形の小さな見本</h3>
+    <p class="note">教室の欠席・振替ノート：欠席連絡フォームの回答を台帳へ自動転記し、振替の期限（欠席日＋30日）と状態、生徒ごとの残りを集計。2026年11月に動作を確認。</p>
+  </div>
+  <div>
+    <figure><img src="img/sheet_before_after.png" alt="問い合わせが分類と対応状況つきで並んだシート" loading="lazy"><figcaption>フォームの回答が分類・対応状況つきでシートに入る（データはすべて架空）</figcaption></figure>
+    <figure><img src="img/test_log.png" alt="分類テストの実行ログ。9件中8件合格" loading="lazy"><figcaption>テストの実行ログ。期待した分類と結果を並べ、不合格の1件は既知の制限として残した</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band case" id="consult"><div class="wrap">
+  <div>
+    <div class="no">04</div>
+    <h2>業務改善の相談整理</h2>
+    <p>「毎月の売上集計が大変で、よく間違えます。AIで何とかなりませんか」という架空の相談を、課題・方法・進め方に分けました。実装は含みません。</p>
+    <dl>
+      <dt>判断</dt><dd>まず必要なのは決まった手順の自動化で、AIは必須ではない。第一候補はExcel（Power Query）。</dd>
+      <dt>進め方</dt><dd>過去1か月分で試作 → 3か月分で確認 → 手順書と引き継ぎ → 1か月の並行運用 → 振り返り。各段階に完了の基準を置く。</dd>
+      <dt>効果の測り方</dt><dd>作業時間、修正の件数、手順書だけで実行できた人数を、導入の前後で同じ方法で比べる（見本のため実測値はない）。</dd>
+    </dl>
+  </div>
+  <div class="scroll">
+    <table class="mini">
+      <thead><tr><th>表面の相談</th><th>整理した課題</th></tr></thead>
+      <tbody>
+        <tr><td>集計が大変</td><td>同じ手作業を毎月繰り返している</td></tr>
+        <tr><td>よく間違える</td><td>表記と返品の扱いにルールがない</td></tr>
+        <tr><td>AIで何とかしたい</td><td>必要なのは決まった手順の自動化</td></tr>
+        <tr><td>（言葉にされていない）</td><td>担当者が1人に固定されている</td></tr>
+      </tbody>
+    </table>
+    <table class="mini" style="margin-top:16px">
+      <thead><tr><th>方法</th><th>判断</th></tr></thead>
+      <tbody>
+        <tr><td>Excel（Power Query）</td><td>第一候補</td></tr>
+        <tr><td>Power Automate</td><td>次の段階</td></tr>
+        <tr><td>Google Apps Script</td><td>見送り</td></tr>
+        <tr><td>kintone</td><td>範囲外</td></tr>
+        <tr><td>生成AI</td><td>使わない（正確な集計には確認が必要）</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="band case" id="aitest"><div class="wrap">
+  <div>
+    <div class="no">05</div>
+    <h2>手順書の整理とAIの回答テスト</h2>
+    <p>架空の経費精算の手順書を、整理前と整理後で用意し、同じ10問をAIに聞きました。指示は「推測せず、手順書だけを根拠に答える」。</p>
+    <dl>
+      <dt>事前の基準</dt><dd>10問すべて、整理前も整理後も正解。差は出なかった（整理前のAIは、曖昧な所を指摘して確認を促した）。</dd>
+      <dt>追加の分類</dt><dd>記載のある8問で「回答だけで答えが決まるか」を分けると、整理後は8問すべてが確定した。</dd>
+      <dt>限界</dt><dd>質問は10問を各1回。追加の分類は結果を見てから作ったため、効果の証明ではなく、次に確かめる仮説として扱う。</dd>
+    </dl>
+  </div>
+  <div class="scroll">
+    <table class="mini">
+      <thead><tr><th>答えの状態（8問）</th><th class="num">整理前</th><th class="num">整理後</th></tr></thead>
+      <tbody>
+        <tr><td>確定</td><td class="num">1問</td><td class="num">8問</td></tr>
+        <tr><td>条件つき</td><td class="num">2問</td><td class="num">0問</td></tr>
+        <tr><td>確定できない（確認が必要など）</td><td class="num">5問</td><td class="num">0問</td></tr>
+      </tbody>
+    </table>
+    <table class="mini" style="margin-top:16px">
+      <thead><tr><th>項目</th><th>整理前</th><th>整理後</th></tr></thead>
+      <tbody>
+        <tr><td>承認の金額</td><td>5,000円を超えるものは事前に相談。1万円だったかも</td><td>1件5,000円を超える経費は、利用前に上長の承認</td></tr>
+        <tr><td>遅れたときの連絡先</td><td>経理の田中さん。異動したので山本さんかも</td><td>経理部の山本へ連絡</td></tr>
+        <tr><td>宿泊</td><td>1泊10,000円くらいまで</td><td>上限：1泊10,000円</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>次に足す作品</h2>
+  <p class="note">作ったものから、同じ形（課題・やったこと・確かめ方・結果・限界）で足していきます。</p>
+  <div class="next">
+    <div><b>生成AI入門の教材と模擬講義</b><span class="note">初めての人向けの台本・スライド・演習</span></div>
+    <div><b>CSVの整理と自動集計</b><span class="note">手作業の集計を自動にし、検算まで</span></div>
+    <div><b>売上・顧客のダッシュボード</b><span class="note">Looker Studioで見える形に</span></div>
+    <div><b>出典つきの資料検索AI</b><span class="note">手順書テストの続き。答えに根拠を添える</span></div>
+    <div><b>運動の場へのアクセス分析</b><span class="note">GISの2本目。高齢の女性が歩いて通えるか</span></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p class="note">掲載している作品はすべて自主制作です。01は自分の事業での運用、02は公開データを加工したもの、03〜05の会社・データ・発言は架空です。実案件の成果や導入実績ではありません。最終更新：2026年12月3日</p>
+</div></footer>
+</body>
+</html>
