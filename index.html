@@ -82,7 +82,7 @@ footer{border-top:3px solid var(--ink)}
       <p class="lead">散らばった情報や手作業を整理し、生成AI・スプレッドシート・地図データで「動く仕組み」にして、結果が正しいかを確かめるところまでを担当します。下の作品はすべて、課題から確かめ方・限界まで同じ形で書いています。</p>
     </div>
     <div class="facts">
-      <div><b>6</b><span>掲載中の作品</span></div>
+      <div><b>7</b><span>掲載中の作品</span></div>
       <div><b>9本</b><span>毎日・毎週動くAIの定時実行</span></div>
       <div><b>8,203人</b><span>GIS分析で数えた推定人口</span></div>
     </div>
@@ -96,6 +96,7 @@ footer{border-top:3px solid var(--ink)}
       <tr><td>04</td><td><a href="#consult">業務改善の相談整理</a></td><td>曖昧な相談を課題に分け、方法を比べて、段階的な進め方に落とす力</td><td><span class="tag">要件整理</span><span class="tag">比較表</span><span class="tag">自主制作</span></td></tr>
       <tr><td>05</td><td><a href="#aitest">手順書の整理とAIの回答テスト</a></td><td>AIの答えを、決めた基準で検証し、言えることと言えないことを分ける力</td><td><span class="tag">ChatGPT</span><span class="tag">評価設計</span><span class="tag">自主制作</span></td></tr>
       <tr><td>06</td><td><a href="#lesson">はじめて仕事でAIを使う人のための入門教材</a></td><td>初心者向けに、講義の台本・スライド・演習・伴走シートを一式で設計する力</td><td><span class="tag">教材設計</span><span class="tag">スライド</span><span class="tag">演習</span><span class="tag">自主制作</span></td></tr>
+      <tr><td>07</td><td><a href="#data">3つの販路の売上データの整理と自動集計</a></td><td>散らかった表を整え、自動で集計し、元の数字と照合して「合っている」ことまで示す力</td><td><span class="tag">スプレッドシート関数</span><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">自主制作</span></td></tr>
     </tbody>
   </table></div>
 </div></header>
@@ -249,11 +250,31 @@ footer{border-top:3px solid var(--ink)}
   </div>
 </div></section>
 
+<section class="band case" id="data"><div class="wrap">
+  <div>
+    <div class="no">07</div>
+    <h2>3つの販路の売上データを整えて、自動で集計し、元の数字と照合する</h2>
+    <p>自社サイト・モール・店頭メモの3つに分かれた3か月分の売上を、1枚の表にそろえて毎月自動で集計できる形にしました。データはすべて架空のネットショップです。</p>
+    <dl>
+      <dt>課題</dt><dd>販路ごとに書き出しの形がちがう（列名・日付・商品名の書き方）。月ごとの書き出しが重なって二重に数える。キャンセル・返品が混ざる。店頭メモは金額の書き方がばらばらで空欄もある。</dd>
+      <dt>やったこと</dt><dd>表記ゆれ・日付・金額をそろえ、重複・キャンセル・返品を理由つきで除き、空欄は単価×数量で補って印をつけた。整えた明細から、SQLとスプレッドシート関数（SUMIFS）の両方で月別・販路別・商品別の売上、客単価、リピート率を出した。</dd>
+      <dt>確かめ方</dt><dd>①わざと入れた問題（重複25行・キャンセル34行・表記ゆれ285行など8種類）を、すべて見つけたか数で照合。②元の合計2,276,230円から、重複・キャンセル・返品・補った金額を足し引きして、整形後の合計2,092,530円になるか。③関数とSQLで18項目を比べ、差がすべて0か。</dd>
+      <dt>結果</dt><dd>8種類の問題をすべて検出し、合計の差はすべて説明がついた。関数とSQLの差は18項目すべて0。毎月の作業は「書き出しを置く→1回実行→貼る→照合が0か見る」の4手順になった。</dd>
+      <dt>担当</dt><dd>題材と確かめ方の決定、結果の確認は本人。架空データの作成、整形と集計のコード、表とグラフの作成にAI（Claude）を使った。</dd>
+      <dt>限界</dt><dd>架空のデータで、実際のお店の依頼ではない。実際の書き出しにはもっと多くの種類の乱れがありうる。空欄の補い方は、実務ではお店の人に確認して決める。BIツールのダッシュボードはまだ。</dd>
+    </dl>
+    <p class="note"><a href="files/sales_auto_summary.xlsx">集計のExcel（架空データ）をダウンロード</a>：「照合」シートで、関数とSQLの差が0になることを見られます。</p>
+  </div>
+  <div>
+    <figure><img src="img/data_bridge.png" alt="元の合計2,276,230円から、重複・キャンセル・返品を引き、空欄を補って、整形後の合計2,092,530円になるまでの棒グラフ" loading="lazy"><figcaption>元の合計から整形後の合計まで。差はすべて理由のある行に分けられる</figcaption></figure>
+    <figure><img src="img/data_monthly.png" alt="9月から11月の月別・販路別の売上の積み上げ棒グラフ" loading="lazy"><figcaption>整えたあとの月別・販路別の売上（架空データ）</figcaption></figure>
+  </div>
+</div></section>
+
 <section class="band"><div class="wrap">
   <h2>次に足す作品</h2>
   <p class="note">作ったものから、同じ形（課題・やったこと・確かめ方・結果・限界）で足していきます。</p>
   <div class="next">
-    <div><b>CSVの整理と自動集計</b><span class="note">手作業の集計を自動にし、検算まで</span></div>
     <div><b>売上・顧客のダッシュボード</b><span class="note">Looker Studioで見える形に</span></div>
     <div><b>出典つきの資料検索AI</b><span class="note">手順書テストの続き。答えに根拠を添える</span></div>
     <div><b>運動の場へのアクセス分析</b><span class="note">GISの2本目。高齢の女性が歩いて通えるか</span></div>
